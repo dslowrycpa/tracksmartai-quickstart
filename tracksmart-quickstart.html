@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrackSmart AI – Quick Start Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surf-green:   #54EAB1;
+    --blue:         #6558DA;
+    --peach:        #F57A3D;
+    --yellow:       #FFD77D;
+    --pink:         #FF3075;
+    --dark:         #0e0e1a;
+    --dark-card:    #15152a;
+    --dark-card2:   #1a1a32;
+    --text:         #e8eaf4;
+    --text-muted:   #8a8db8;
+    --border:       rgba(84,234,177,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--dark);
+    background-image:
+      radial-gradient(ellipse 70% 50% at 20% 0%, rgba(101,88,218,0.22) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 100%, rgba(84,234,177,0.12) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(84,234,177,0.03) 39px, rgba(84,234,177,0.03) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(84,234,177,0.03) 39px, rgba(84,234,177,0.03) 40px);
+    font-family: 'Barlow', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+  }
+
+  .wrapper { max-width: 720px; margin: 0 auto; }
+
+  /* Header */
+  .header { text-align: center; margin-bottom: 36px; animation: fadeDown 0.7s ease both; }
+
+  .logo-line { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 6px; }
+
+  .logo-icon {
+    width: 46px; height: 46px;
+    background: linear-gradient(135deg, var(--blue), var(--surf-green));
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 24px; box-shadow: 0 0 28px rgba(101,88,218,0.5);
+  }
+
+  h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 7vw, 56px); letter-spacing: 3px; color: #fff; line-height: 1; }
+  h1 span { color: var(--surf-green); }
+
+  .tagline { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--text-muted); margin-top: 8px; }
+
+  .divider { width: 80px; height: 2px; background: linear-gradient(90deg, var(--blue), var(--surf-green), var(--peach)); margin: 14px auto 0; border-radius: 2px; }
+
+  /* Intro box */
+  .intro-box {
+    background: var(--dark-card); border: 1px solid var(--border); border-left: 3px solid var(--surf-green);
+    border-radius: 10px; padding: 20px 24px; margin-bottom: 28px;
+    font-size: 15px; line-height: 1.72; color: var(--text); animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .intro-box strong { color: var(--yellow); font-weight: 600; }
+
+  /* Steps label */
+  .steps-label { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 5px; text-transform: uppercase; color: var(--surf-green); margin-bottom: 16px; animation: fadeUp 0.6s 0.3s ease both; }
+
+  /* Step cards */
+  .step {
+    display: flex; gap: 18px; align-items: flex-start; margin-bottom: 12px;
+    background: var(--dark-card); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px;
+    padding: 18px 20px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; animation: fadeUp 0.6s ease both;
+  }
+  .step:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
+
+  .step:nth-child(1) { animation-delay: 0.35s; border-left: 3px solid var(--surf-green); }
+  .step:nth-child(2) { animation-delay: 0.45s; border-left: 3px solid var(--peach); }
+  .step:nth-child(3) { animation-delay: 0.55s; border-left: 3px solid var(--blue); }
+
+  .step:nth-child(1):hover { box-shadow: 0 8px 32px rgba(84,234,177,0.12); border-color: rgba(84,234,177,0.4); }
+  .step:nth-child(2):hover { box-shadow: 0 8px 32px rgba(245,122,61,0.12); border-color: rgba(245,122,61,0.4); }
+  .step:nth-child(3):hover { box-shadow: 0 8px 32px rgba(101,88,218,0.15); border-color: rgba(101,88,218,0.45); }
+
+  .step-num {
+    flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: #fff; margin-top: 2px;
+  }
+  .step:nth-child(1) .step-num { background: linear-gradient(135deg, #3ac490, var(--surf-green)); box-shadow: 0 0 16px rgba(84,234,177,0.35); }
+  .step:nth-child(2) .step-num { background: linear-gradient(135deg, #d4602a, var(--peach)); box-shadow: 0 0 16px rgba(245,122,61,0.35); }
+  .step:nth-child(3) .step-num { background: linear-gradient(135deg, #4d44bb, var(--blue)); box-shadow: 0 0 16px rgba(101,88,218,0.4); }
+
+  .step-body { flex: 1; }
+  .step-body h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700; letter-spacing: 0.5px; color: #fff; margin-bottom: 6px; }
+  .step-body p { font-size: 14px; line-height: 1.65; color: var(--text-muted); margin-bottom: 0; }
+  .step-body p + p { margin-top: 8px; }
+
+  .step:nth-child(1) .step-body p strong { color: var(--surf-green); font-weight: 600; }
+  .step:nth-child(2) .step-body p strong { color: var(--yellow); font-weight: 600; }
+  .step:nth-child(3) .step-body p strong { color: var(--peach); font-weight: 600; }
+
+  /* Sport sub-sections inside Step 2 */
+  .sport-sections { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+
+  .sport-section {
+    border-radius: 8px; overflow: hidden;
+  }
+
+  .sport-section-header {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 14px;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  .sport-section-body {
+    padding: 10px 14px 12px;
+    font-size: 13.5px; line-height: 1.6; color: var(--text-muted);
+  }
+
+  /* Thoroughbred */
+  .sport-section.tbred .sport-section-header { background: rgba(84,234,177,0.12); color: var(--surf-green); }
+  .sport-section.tbred .sport-section-body { background: rgba(84,234,177,0.05); border: 1px solid rgba(84,234,177,0.12); border-top: none; border-radius: 0 0 8px 8px; }
+  .sport-section.tbred .sport-section-body strong { color: var(--surf-green); }
+
+  /* Harness */
+  .sport-section.harness .sport-section-header { background: rgba(101,88,218,0.15); color: #a09aff; }
+  .sport-section.harness .sport-section-body { background: rgba(101,88,218,0.06); border: 1px solid rgba(101,88,218,0.15); border-top: none; border-radius: 0 0 8px 8px; }
+  .sport-section.harness .sport-section-body strong { color: #a09aff; }
+
+  /* Greyhound */
+  .sport-section.grey .sport-section-header { background: rgba(245,122,61,0.12); color: var(--peach); }
+  .sport-section.grey .sport-section-body { background: rgba(245,122,61,0.05); border: 1px solid rgba(245,122,61,0.12); border-top: none; border-radius: 0 0 8px 8px; }
+  .sport-section.grey .sport-section-body strong { color: var(--peach); }
+
+  /* International */
+  .sport-section.intl .sport-section-header { background: rgba(255,48,117,0.1); color: var(--pink); }
+  .sport-section.intl .sport-section-body { background: rgba(255,48,117,0.04); border: 1px solid rgba(255,48,117,0.12); border-top: none; border-radius: 0 0 8px 8px; }
+  .sport-section.intl .sport-section-body strong { color: var(--yellow); }
+  .sport-section.intl .sport-section-body em { color: var(--surf-green); font-style: normal; }
+
+  /* PP sub-cards inside International */
+  .pp-sources { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .pp-source {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(255,215,125,0.06); border: 1px solid rgba(255,215,125,0.12);
+    border-radius: 7px; padding: 10px 12px; font-size: 13px; line-height: 1.55; color: var(--text-muted);
+  }
+  .pp-source strong { color: var(--yellow) !important; display: block; margin-bottom: 2px; }
+  .pp-source em { color: var(--surf-green); font-style: normal; }
+  .pp-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* Highlight bar */
+  .highlight-bar {
+    background: linear-gradient(135deg, rgba(101,88,218,0.18), rgba(84,234,177,0.1));
+    border: 1px solid rgba(101,88,218,0.3); border-radius: 12px;
+    padding: 22px 26px; text-align: center; margin: 28px 0 24px;
+    animation: fadeUp 0.6s 0.8s ease both; position: relative; overflow: hidden;
+  }
+  .highlight-bar::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--pink), var(--blue), var(--surf-green));
+  }
+  .highlight-bar .big-stat {
+    font-family: 'Bebas Neue', sans-serif; font-size: 54px;
+    background: linear-gradient(135deg, var(--yellow), var(--peach));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    line-height: 1; letter-spacing: 2px;
+  }
+  .highlight-bar .stat-label { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); margin-top: 6px; }
+
+  /* Footer */
+  .footer-note { text-align: center; font-size: 13px; color: var(--text-muted); line-height: 1.75; animation: fadeUp 0.6s 0.9s ease both; }
+  .badge { display: inline-block; background: rgba(255,48,117,0.12); border: 1px solid rgba(255,48,117,0.35); color: var(--pink); font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding: 4px 14px; border-radius: 20px; margin-bottom: 12px; }
+
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp   { from { opacity: 0; transform: translateY(16px);  } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="header">
+    <div class="logo-line">
+      <div class="logo-icon">🏇</div>
+      <h1>Track<span>Smart</span> AI</h1>
+    </div>
+    <p class="tagline">Professional AI Handicapping — Thoroughbred · Harness · Greyhound</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="intro-box">
+    TrackSmart AI offers professional handicapping engines for <strong>thoroughbred, harness, and greyhound racing</strong> — covering tracks across the US and worldwide. We support all major US data providers including <strong>DRF, Brisnet, and Equibase</strong>, so you can use the past performances you already buy.<br><br>
+    Every engine is an <strong>immediate download</strong> at purchase. No installation. No setup. Just load your files into Google Gemini Pro, paste the Master Command, and your full race card analysis is ready in minutes.
+  </div>
+
+  <p class="steps-label">How It Works — 3 Simple Steps</p>
+
+  <div class="steps-list">
+
+    <!-- STEP 1 -->
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Download Your Engine</h3>
+        <p>After checkout, your <strong>TrackSmart AI prompt file</strong> downloads instantly. Save it somewhere easy to find — you'll use it every race day.</p>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Grab Your Past Performances</h3>
+        <p>TrackSmart AI works with the data sources you already use. Find your discipline below:</p>
+
+        <div class="sport-sections">
+
+          <!-- Thoroughbred -->
+          <div class="sport-section tbred">
+            <div class="sport-section-header">🏇 &nbsp;Thoroughbred Racing</div>
+            <div class="sport-section-body">
+              Purchase your past performance PDF from your preferred US provider —
+              <strong>DRF, Brisnet, or Equibase</strong>. Each has a dedicated TrackSmart AI engine custom-built for its data format.
+            </div>
+          </div>
+
+          <!-- Harness -->
+          <div class="sport-section harness">
+            <div class="sport-section-header">⚡ &nbsp;Harness Racing</div>
+            <div class="sport-section-body">
+              Our harness engine is purpose-built for the industry-leading
+              <strong>TrackMaster Platinum Condensed PP's</strong> — the most comprehensive standardbred past performances available. Simply download your TrackMaster PDF and you're ready to run.
+            </div>
+          </div>
+
+          <!-- Greyhound -->
+          <div class="sport-section grey">
+            <div class="sport-section-header">🐕 &nbsp;Greyhound Racing</div>
+            <div class="sport-section-body">
+              Our greyhound engine uses the <strong>standard downloadable race programs and track statistics</strong> available directly from greyhound tracks and racing associations. No specialty data subscription required.
+            </div>
+          </div>
+
+          <!-- International -->
+          <div class="sport-section intl">
+            <div class="sport-section-header">🌍 &nbsp;International Racing</div>
+            <div class="sport-section-body">
+              No purchase needed — our international engines run on <strong>free PDFs</strong> from three sources:
+              <div class="pp-sources">
+                <div class="pp-source">
+                  <span class="pp-icon">🌐</span>
+                  <div><strong>Your ADW's Free PP's</strong>Most major international advance-deposit wagering sites offer complimentary past performances for the races they carry.</div>
+                </div>
+                <div class="pp-source">
+                  <span class="pp-icon">📋</span>
+                  <div><strong>Brisnet International PP's</strong>Available directly from Brisnet for select overseas cards — the same trusted data source US players rely on.</div>
+                </div>
+                <div class="pp-source">
+                  <span class="pp-icon">🇦🇺</span>
+                  <div><strong>Racing and Sports Enhanced PDF's</strong>Free from <em>racingandsports.com.au</em> — featuring their signature <em>Enhanced PDF</em> packed with deep form data, plus fully <em>customizable race forms</em> that let you choose exactly which fields and statistics are included. An exceptional free resource for Australian and global racing.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Load Both Files into Gemini &amp; Run</h3>
+        <p>Open <strong>Google Gemini Pro</strong>, upload both files, and paste in the included Master Command. Hit enter — your full race card analysis is ready in about <strong>3 minutes</strong>.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="highlight-bar">
+    <div class="big-stat">~3 MIN</div>
+    <div class="stat-label">Full Race Card · Professional-Grade Analysis · Zero Manual Work</div>
+  </div>
+
+  <p class="footer-note">
+    <span class="badge">Pro Tip</span><br>
+    For large cards (9+ races), run Races 1–8 first, then start a fresh chat for the remainder.<br>
+    Always begin a new chat when switching tracks or race days for the cleanest results.
+  </p>
+
+</div>
+</body>
+</html>
